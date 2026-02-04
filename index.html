@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy anniversary for mam & DAD </title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* CSS - Styling and Colors */
+        :root {
+            --primary-color: #ff00cc;
+            --secondary-color: #3333ff;
+            --accent-gold: #ffd700;
+            --bg-dark: #0a0a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            /* Prevents scrolling for the full-screen effect */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The moving background animation canvas */
+        #canvas-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Puts it behind the content */
+            background: radial-gradient(circle at center, #1a1a4a 0%, #000000 100%);
+        }
+
+        /* The main container card */
+        .container {
+            /* Glassmorphism effect (frosted glass look) */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.3), inset 0 0 20px rgba(51, 51, 255, 0.2);
+
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            max-width: 500px;
+            width: 90%;
+
+            /* Entrance animation */
+            opacity: 0;
+            transform: translateY(50px);
+            animation: floatUp 1.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Title styling */
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            /* Hyper-graphic gradient text */
+            background: linear-gradient(to right, var(--accent-gold), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 0px 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Image styling */
+        .image-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%;
+            padding: 5px;
+            /* Creates a glowing rotating border */
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-gold));
+
+            box-shadow: 0 0 40px rgba(255, 0, 204, 0.6);
+        }
+
+
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+            /* Small zoom effect on load */
+            animation: zoomIn 2s ease-out forwards;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Names styling */
+        .names {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Message Text */
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        /* Heart animation for the message */
+        .heart {
+            color: var(--primary-color);
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="container">
+        <h1 class="main-title">Surprise!</h1>
+
+        <div class="image-wrapper">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiESwWKVTiKEy9IpOA03lWsX6A6CeMqxQwtUdK-PuCv9C2yH01K0NXzueISVu2UWKZBaTMwLw7PnVlmr1BcconrAG57bXJ5FVRkyO-6pUf63AONhoPrrHCqUfk3StA-YxZhcWnpLFLnrbxgHNPgMWf_GpCFGOrF1y8lg9LWQ4sea9P-aGU-98rch3JGaAs/s4640/parents.jpg"
+                alt="Nimmi and Romesh" class="profile-img">
+        </div>
+
+        <h2 class="names">Nimmi & Romesh</h2>
+
+        <p class="message">
+            To the world's best Mom & Dad.<br>
+            HAPPY ANNIVERSARY FOR MAM & DAD.<br>
+            Thank you for everything you do. <br>
+            We love you so much! <span class="heart">❤</span>
+        </p>
+    </div>
+
+
+    <script>
+        /* JAVASCRIPT - Colorful Background Animation */
+
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        // Create Particle Class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 15 + 5; // Varing sizes
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                // Colorful palette
+                const colors = ['#ff00cc44', '#3333ff44', '#ffd70044', '#00ff9944'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Bounce off edges
+                if (this.x + this.size > canvas.width || this.x - this.size < 0) {
+                    this.speedX = -this.speedX;
+                }
+                if (this.y + this.size > canvas.height || this.y - this.size < 0) {
+                    this.speedY = -this.speedY;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                // Drawing circles (you could change this to hearts if you prefer)
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0; // Reset shadow for performance
+            }
+        }
+
+        // Initialize particles
+        function init() {
+            particlesArray = [];
+            const numberOfParticles = 50; // Adjust number of floating blobs
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        // Animation Loop
+        function animate() {
+            // Create trails by not fully clearing the canvas
+            ctx.fillStyle = 'rgba(10, 10, 42, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+
+</body>
+
+</html>
